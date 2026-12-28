@@ -23,9 +23,6 @@ RC(2,0) RC(2,1) RC(2,2) RC(2,3) RC(2,4) RC(2,5)   RC(2,6) RC(2,7) RC(2,8) RC(2,9
 		compatible = "zmk,kscan-gpio-matrix";
 		wakeup-source;
 		diode-direction = "col2row";
-		/* Right half columns start after the 6 left columns */
-		col-offset = <6>;
-
 		/* Right columns, inner to outer (pinky): P1.06 P1.04 P0.11 P1.00 P0.24 P0.22 */
 		col-gpios
 			= <&gpio1 6  GPIO_ACTIVE_HIGH>
@@ -46,6 +43,11 @@ RC(2,0) RC(2,1) RC(2,2) RC(2,3) RC(2,4) RC(2,5)   RC(2,6) RC(2,7) RC(2,8) RC(2,9
 	};
 };
 
+/* Right half columns start after the 6 left columns */
+&default_transform {
+	col-offset = <6>;
+};
+
 /* OLED on the nice!nano I2C pins (SDA = P0.17, SCL = P0.20), address 0x3C (same as the left half) */
 &pro_micro_i2c {
 	status = "okay";
@@ -62,6 +64,9 @@ RC(2,0) RC(2,1) RC(2,2) RC(2,3) RC(2,4) RC(2,5)   RC(2,6) RC(2,7) RC(2,8) RC(2,9
 		segment-remap;
 		com-invdir;
 		com-sequential;
+		/* Lit text on a dark background (saves power on an OLED).
+		   If the screen looks inverted, delete the next line. */
+		inversion-on;
 		prechargep = <0x22>;
 	};
 };
